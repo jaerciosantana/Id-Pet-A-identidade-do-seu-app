@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" />
+    <title>idpet · Política de Privacidade</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: #faf7f2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        .privacy-card {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+            padding: 2.8rem 3rem 3.5rem;
+            border: 1px solid rgba(217, 141, 83, 0.10);
+        }
+
+        /* cabeçalho com ícone simplificado */
+        .privacy-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.2rem;
+            padding-bottom: 1.8rem;
+            border-bottom: 2px solid #f0e7dd;
+        }
+
+        .mini-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #faf4ed;
+            border-radius: 28px;
+            padding: 0.4rem;
+            box-shadow: 0 4px 12px rgba(185, 120, 70, 0.12);
+            flex-shrink: 0;
+        }
+
+        .icon-box {
+            width: 72px;
+            height: 72px;
+            border-radius: 24px;
+            background: linear-gradient(145deg, #4d3e34, #6b4f3a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 0 #3a2e26, 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        .icon-box span {
+            color: #f8ede4;
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: -0.5px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+            background: #d68d5a;
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            font-size: 1.2rem;
+        }
+
+        .title-group h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #2b221c;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+        }
+
+        .title-group h1 small {
+            font-weight: 500;
+            font-size: 1.1rem;
+            color: #8d6b4f;
+            background: #f3e9e0;
+            padding: 0 0.6rem;
+            border-radius: 40px;
+            display: inline-block;
+            margin-left: 0.3rem;
+        }
+
+        .title-group .sub {
+            font-size: 0.95rem;
+            color: #7a5f48;
+            margin-top: 0.2rem;
+            background: #f6ede5;
+            display: inline-block;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+        }
+
+        .last-updated {
+            font-size: 0.9rem;
+            color: #8a7a6b;
+            background: #f4ede7;
+            padding: 0.3rem 1.2rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin-top: 0.1rem;
+        }
+
+        /* conteúdo */
+        .policy-content {
+            color: #2b221c;
+            line-height: 1.7;
+        }
+
+        .policy-content h2 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin: 1.8rem 0 0.6rem;
+            color: #3d2e23;
+            letter-spacing: -0.3px;
+            border-left: 4px solid #d68d5a;
+            padding-left: 0.8rem;
+        }
+
+        .policy-content h2:first-of-type {
+            margin-top: 0.2rem;
+        }
+
+        .policy-content p {
+            margin-bottom: 0.9rem;
+            font-weight: 400;
+        }
+
+        .policy-content ul {
+            margin: 0.5rem 0 1rem 1.8rem;
+            list-style-type: disc;
+        }
+
+        .policy-content ul li {
+            margin-bottom: 0.3rem;
+        }
+
+        .policy-content strong {
+            color: #3d2b1e;
+            font-weight: 600;
+        }
+
+        .badge-third {
+            background: #f0e6db;
+            padding: 0.1rem 0.7rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #7a5f48;
+            display: inline-block;
+            margin-right: 0.3rem;
+            border: 1px solid #d68d5a40;
+        }
+
+        .highlight-box {
+            background: #f9f2eb;
+            padding: 1.2rem 1.8rem;
+            border-radius: 24px;
+            border-left: 6px solid #d68d5a;
+            margin: 1.2rem 0 1.8rem;
+            font-size: 0.98rem;
+        }
+
+        .highlight-box strong {
+            color: #4d3e34;
+        }
+
+        .divider {
+            border: none;
+            border-top: 2px dashed #dfd0c2;
+            margin: 2rem 0 1.5rem;
+        }
+
+        .contact-row {
+            background: #fcf8f4;
+            padding: 1.2rem 1.8rem;
+            border-radius: 40px;
+            border: 1px solid #efe5db;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.8rem 1.5rem;
+            margin-top: 1.2rem;
+        }
+
+        .contact-row .label {
+            font-weight: 600;
+            color: #3d2b1e;
+        }
+
+        .contact-row .email {
+            background: #ede3d9;
+            padding: 0.2rem 1.2rem;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #4d3e34;
+            font-size: 0.95rem;
+        }
+
+        .footer-note {
+            font-size: 0.8rem;
+            color: #8a7665;
+            margin-top: 2rem;
+            text-align: center;
+            border-top: 1px solid #ece2d8;
+            padding-top: 1.6rem;
+            letter-spacing: 0.2px;
+        }
+
+        .footer-note i {
+            font-style: normal;
+            background: #e7dbcf;
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+        }
+
+        .color-sample {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+        .color-marrom { background: #4d3e34; }
+        .color-laranja { background: #d68d5a; }
+        .color-bege { background: #f0e4d8; }
+
+        @media (max-width: 700px) {
+            .privacy-card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 32px;
+            }
+            .title-group h1 {
+                font-size: 1.6rem;
+            }
+            .title-group h1 small {
+                font-size: 0.9rem;
+            }
+            .icon-box {
+                width: 56px;
+                height: 56px;
+            }
+            .icon-box span {
+                font-size: 1rem;
+            }
+            .highlight-box {
+                padding: 1rem 1.2rem;
+            }
+            .contact-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .title-group h1 {
+                font-size: 1.4rem;
+            }
+            .policy-content h2 {
+                font-size: 1.1rem;
+            }
+            .privacy-header {
+                gap: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="privacy-card">
+
+        <!-- cabeçalho -->
+        <div class="privacy-header">
+            <div class="mini-icon">
+                <div class="icon-box">
+                    <span>🐾</span>
+                </div>
+            </div>
+            <div class="title-group">
+                <h1>idpet <small>· privacidade</small></h1>
+                <div class="sub">📄 A identidade do seu pet</div>
+                <div class="last-updated">Última atualização: 12 de agosto de 2026</div>
+            </div>
+        </div>
+
+        <!-- conteúdo da política -->
+        <div class="policy-content">
+
+            <p><strong>Bem-vindo ao idpet!</strong> A sua privacidade é importante para nós. Esta Política de Privacidade explica como coletamos, usamos, divulgamos e protegemos suas informações quando você utiliza nosso aplicativo móvel ("idpet" ou "App"). Ao usar o App, você concorda com a coleta e uso de informações de acordo com esta política.</p>
+
+            <p>Estamos comprometidos em proteger seus dados pessoais e ser transparentes sobre nossas práticas. Leia esta política com atenção.</p>
+
+            <!-- 1. Informações que coletamos -->
+            <h2>1. Informações que coletamos</h2>
+            <p>Coletamos vários tipos de informações para fornecer, melhorar e personalizar nossos serviços, além de garantir o funcionamento correto do App.</p>
+
+            <p><strong>a. Informações fornecidas diretamente por você</strong></p>
+            <ul>
+                <li><strong>Dados do pet:</strong> Nome, raça, idade, peso, cor, pelagem, fotos, linhagem (árvore genealógica) e entradas no diário.</li>
+                <li><strong>Informações de conta e perfil:</strong> Se você criar uma conta, podemos coletar seu nome e endereço de e-mail.</li>
+            </ul>
+
+            <p><strong>b. Informações coletadas automaticamente</strong></p>
+            <ul>
+                <li><strong>Dispositivo:</strong> Marca, modelo, versão do sistema operacional, idioma e país de origem.</li>
+                <li><strong>Uso e interação:</strong> Como você interage com o App, recursos utilizados e duração da sessão.</li>
+                <li><strong>Localização:</strong> Podemos coletar localização aproximada ou precisa para veicular anúncios relevantes. Você pode desabilitar as permissões de localização nas configurações do dispositivo.</li>
+                <li><strong>Identificadores:</strong> IDs de publicidade do dispositivo (IDFA no iOS, AAID no Android).</li>
+            </ul>
+
+            <p><strong>c. Informações de serviços terceiros</strong></p>
+            <p>Integramos serviços de terceiros que podem coletar dados sobre você, conforme detalhado na Seção 5.</p>
+
+            <!-- 2. Como usamos -->
+            <h2>2. Como usamos suas informações</h2>
+            <p>Utilizamos as informações coletadas para:</p>
+            <ul>
+                <li>Fornecer e manter o App, permitindo que você crie e gerencie a identidade digital do seu pet.</li>
+                <li>Exibir anúncios por meio do <strong>AdMob</strong> e entender seu desempenho.</li>
+                <li>Enviar notificações push via <strong>OneSignal</strong>, como lembretes ou atualizações.</li>
+                <li>Melhorar o App, analisando padrões de uso e corrigindo erros.</li>
+                <li>Processar transações relacionadas a compras dentro do App.</li>
+                <li>Garantir a segurança e integridade de nossos serviços.</li>
+            </ul>
+
+            <!-- 3. Compartilhamento -->
+            <h2>3. Como compartilhamos suas informações</h2>
+            <p>Não vendemos suas informações pessoais a terceiros. No entanto, podemos compartilhar seus dados com prestadores de serviços terceirizados que nos auxiliam na operação do App, na condução de nossos negócios ou no atendimento aos usuários, desde que concordem em manter essas informações confidenciais.</p>
+            <p>Esses terceiros incluem:</p>
+            <ul>
+                <li><strong>AdMob</strong> para serviços de publicidade.</li>
+                <li><strong>OneSignal</strong> para gerenciamento de notificações push.</li>
+                <li><strong>Google Play Services</strong> e <strong>Apple App Store</strong> para distribuição, pagamentos e relatórios de falhas.</li>
+            </ul>
+            <p>Também podemos divulgar suas informações se exigido por lei ou para proteger os direitos e a propriedade do idpet.</p>
+
+            <!-- 4. Compras in-app -->
+            <h2>4. Compras dentro do aplicativo</h2>
+            <p>O App pode oferecer compras dentro do aplicativo para recursos ou conteúdo adicionais. Não coletamos nem armazenamos diretamente suas informações de pagamento. Todas as transações são processadas com segurança pela respectiva loja de aplicativos (Google Play Store ou Apple App Store) e estão sujeitas às suas próprias políticas de privacidade.</p>
+
+            <!-- 5. Serviços de terceiros -->
+            <h2>5. Serviços de terceiros</h2>
+            <p>Utilizamos os seguintes serviços de terceiros no App. Recomendamos que você revise suas políticas de privacidade para uma compreensão completa de suas práticas de dados.</p>
+
+            <div class="highlight-box">
+                <p><span class="badge-third">AdMob</span> <strong>Google AdMob</strong> – plataforma de publicidade que pode coletar: endereço IP, IDs de dispositivo e publicidade, atividade no App, localização aproximada e informações técnicas para desempenho e prevenção de fraudes. Você pode gerenciar suas preferências em <a href="https://www.google.com/settings/u/0/ads/authenticated" target="_blank" style="color:#a86f42;">Configurações de anúncios do Google</a>.</p>
+                <p><span class="badge-third">OneSignal</span> <strong>OneSignal</strong> – para notificações push. Coleta: informações do dispositivo (modelo, SO, idioma, fuso horário), versão do App, sessões, país baseado no IP e tokens de push. Não enviamos informações pessoais identificáveis (como nomes ou e-mails) a menos que você opte explicitamente.</p>
+                <p><span class="badge-third">Google Play / Apple</span> <strong>Serviços do Google Play e App Store</strong> – usados para distribuição, relatórios de falhas e compras. Eles podem coletar dados para diagnósticos, análises e segurança.</p>
+            </div>
+
+            <!-- 6. Segurança -->
+            <h2>6. Segurança dos dados</h2>
+            <p>Implementamos diversas medidas de segurança para proteger suas informações pessoais. No entanto, nenhum método de transmissão pela internet ou armazenamento eletrônico é 100% seguro. Portanto, não podemos garantir segurança absoluta.</p>
+
+            <!-- 7. Retenção -->
+            <h2>7. Retenção de dados</h2>
+            <p>Reteremos suas informações enquanto sua conta estiver ativa ou conforme necessário para fornecer os serviços do App. Se desejar excluir seus dados, entre em contato conosco (Seção 10). Reteremos e usaremos suas informações conforme necessário para cumprir obrigações legais, resolver disputas e fazer cumprir nossos acordos.</p>
+
+            <!-- 8. Seus direitos -->
+            <h2>8. Seus direitos e escolhas</h2>
+            <p>Dependendo da sua localização, você pode ter certos direitos sobre seus dados pessoais, incluindo:</p>
+            <ul>
+                <li><strong>Acesso:</strong> Solicitar uma cópia dos dados que temos sobre você.</li>
+                <li><strong>Retificação:</strong> Corrigir dados imprecisos ou incompletos.</li>
+                <li><strong>Exclusão:</strong> Solicitar a exclusão de seus dados pessoais.</li>
+                <li><strong>Restrição:</strong> Limitar o processamento de seus dados.</li>
+                <li><strong>Portabilidade:</strong> Receber seus dados em formato estruturado.</li>
+                <li><strong>Oposição:</strong> Opor-se ao processamento para fins específicos.</li>
+            </ul>
+            <p>Para exercer qualquer um desses direitos, entre em contato conosco (Seção 11). Responderemos dentro de um prazo razoável.</p>
+
+            <p><strong>Opt-out de anúncios personalizados:</strong> Você pode desativar a personalização de anúncios do Google visitando as Configurações de anúncios. Também pode redefinir o ID de publicidade do dispositivo ou limitar o rastreamento nas configurações de privacidade.</p>
+
+            <!-- 9. Crianças -->
+            <h2>9. Privacidade de crianças</h2>
+            <p>Nosso App não é destinado a menores de 13 anos. Não coletamos intencionalmente informações pessoais de crianças menores de 13 anos. Se tomarmos conhecimento de que coletamos dados pessoais de uma criança sem verificação do consentimento dos pais, tomaremos medidas para remover essas informações de nossos servidores. Se você acredita que podemos ter informações de ou sobre uma criança menor de 13 anos, entre em contato conosco.</p>
+
+            <!-- 10. Mudanças -->
+            <h2>10. Alterações nesta Política de Privacidade</h2>
+            <p>Podemos atualizar nossa Política de Privacidade periodicamente. Notificaremos você sobre quaisquer alterações publicando a nova política nesta página e atualizando a data de "Última atualização". Também podemos fornecer outras notificações, como no App ou alertas internos, se as alterações forem significativas. Recomendamos que você revise esta Política de Privacidade periodicamente.</p>
+
+            <hr class="divider" />
+
+            <!-- 11. Contato -->
+            <h2>11. Fale conosco</h2>
+            <p>Se você tiver dúvidas ou sugestões sobre esta Política de Privacidade, entre em contato conosco:</p>
+
+            <div class="contact-row">
+                <span class="label">📧 E-mail:</span>
+                <span class="email">jaerciosantana14@@gmail.com</span>
+                <span style="font-size:0.85rem; color:#7a5f48;">(substitua pelo e-mail real da sua equipe)</span>
+            </div>
+
+            <p style="margin-top: 1.2rem; font-size: 0.95rem; background: #f7efe8; padding: 0.6rem 1.2rem; border-radius: 60px; text-align: center; border: 1px solid #dfcebe;">
+                ⭐ Ao usar o idpet, você reconhece que leu e entendeu esta Política de Privacidade.
+            </p>
+
+        </div>
+
+        <!-- rodapé com cores do ícone -->
+        <div class="footer-note">
+            <span class="color-sample color-marrom"></span>
+            <span class="color-sample color-laranja"></span>
+            <span class="color-sample color-bege"></span>
+            &nbsp; cores do ícone: marrom · laranja queimado · bege &nbsp;|&nbsp;
+            <i>idpet · identidade digital para pets</i>
+        </div>
+
+    </div>
+</body>
+</html>
