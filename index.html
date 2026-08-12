@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>idpet · a identidade do seu pet</title>
+    <!-- Font & basic styling -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, system-ui, sans-serif;
+            background: #faf7f2;  /* soft warm background */
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 2rem 1.5rem;
+        }
+
+        .card {
+            max-width: 1000px;
+            width: 100%;
+            background: #ffffff;
+            border-radius: 48px 48px 40px 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.04);
+            overflow: hidden;
+            padding: 2.5rem 2.8rem 3.5rem;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(217, 141, 83, 0.10);
+        }
+
+        /* header com ícone + título */
+        .app-header {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2.5rem;
+            border-bottom: 2px solid #f0e7dd;
+            padding-bottom: 1.8rem;
+        }
+
+        .icon-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #faf4ed;  /* tom base */
+            border-radius: 28px;
+            padding: 0.4rem;
+            box-shadow: 0 4px 12px rgba(185, 120, 70, 0.12);
+            flex-shrink: 0;
+        }
+
+        .app-icon {
+            width: 96px;
+            height: 96px;
+            border-radius: 24px;
+            background: linear-gradient(145deg, #4d3e34, #6b4f3a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 6px 0 #3a2e26, 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+        /* ícone abstrato – pegada + "CPF" */
+        .icon-inner {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            color: #f8ede4;
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            line-height: 1.1;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .icon-inner span {
+            background: #d68d5a;  /* cor principal do app */
+            padding: 0.15rem 0.6rem;
+            border-radius: 30px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            color: white;
+            margin-top: 4px;
+            box-shadow: inset 0 -2px 0 #b06d3f;
+        }
+
+        .icon-paw {
+            font-size: 2.8rem;
+            line-height: 1;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+        }
+
+        .title-group {
+            flex: 1;
+        }
+
+        .app-name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            color: #2b221c;
+            line-height: 1.1;
+        }
+
+        .app-name small {
+            font-weight: 500;
+            font-size: 1.3rem;
+            color: #8d6b4f;
+            margin-left: 0.3rem;
+            background: #f3e9e0;
+            padding: 0 0.6rem;
+            border-radius: 40px;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .app-sub {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: #7a5f48;
+            margin-top: 0.25rem;
+            letter-spacing: -0.01em;
+            background: #f6ede5;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+        }
+
+        .tagline {
+            font-size: 1.2rem;
+            font-weight: 500;
+            color: #3d2e23;
+            background: #efe3d8;
+            padding: 0.5rem 1.5rem;
+            border-radius: 60px;
+            display: inline-block;
+            margin: 1rem 0 0.2rem;
+            border-left: 5px solid #d68d5a;
+        }
+
+        .descricao-destaque {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            color: #2b221c;
+            background: #f9f2eb;
+            padding: 1.6rem 2rem;
+            border-radius: 32px;
+            margin: 1.8rem 0 2.2rem;
+            border: 1px solid #e7d8cb;
+            font-weight: 450;
+            box-shadow: inset 0 1px 4px rgba(255, 255, 255, 0.8);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 1.8rem 1.5rem;
+            margin: 2.2rem 0 2.8rem;
+        }
+
+        .feature-item {
+            background: #fcf8f4;
+            padding: 1.4rem 1.2rem 1.2rem;
+            border-radius: 28px;
+            border: 1px solid #efe5db;
+            transition: all 0.15s ease;
+            box-shadow: 0 2px 8px rgba(150, 100, 60, 0.04);
+        }
+
+        .feature-item:hover {
+            background: #fffaf5;
+            border-color: #d68d5a;
+            box-shadow: 0 6px 14px rgba(190, 130, 70, 0.08);
+            transform: translateY(-2px);
+        }
+
+        .feature-emoji {
+            font-size: 2.2rem;
+            display: block;
+            margin-bottom: 0.2rem;
+        }
+
+        .feature-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #3d2b1e;
+            letter-spacing: -0.3px;
+            margin-bottom: 0.2rem;
+        }
+
+        .feature-desc {
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: #4d3b2d;
+            opacity: 0.9;
+        }
+
+        .badge-doc {
+            background: #d68d5a20;
+            border-radius: 40px;
+            padding: 0.2rem 0.7rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: #9b6a40;
+            display: inline-block;
+            margin-top: 0.3rem;
+            border: 1px solid #d68d5a30;
+        }
+
+        .cta-section {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 2.2rem;
+            padding-top: 2rem;
+            border-top: 2px dashed #dfd0c2;
+        }
+
+        .cta-text {
+            font-size: 1.15rem;
+            font-weight: 500;
+            color: #2b1f18;
+            background: #efe3d8;
+            padding: 0.4rem 1.2rem;
+            border-radius: 60px;
+        }
+
+        .cta-text strong {
+            color: #a86f42;
+            font-weight: 700;
+        }
+
+        .btn-baixar {
+            background: #4d3e34;  /* escuro, do ícone */
+            border: none;
+            padding: 0.9rem 2.8rem;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: white;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 6px 0 #2f221b, 0 8px 20px rgba(70, 45, 30, 0.2);
+            transition: 0.08s linear;
+            cursor: default;
+            letter-spacing: -0.2px;
+            border: 1px solid #6b4f3a;
+        }
+
+        .btn-baixar span {
+            background: #d68d5a;
+            padding: 0 0.6rem;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+
+        .btn-baixar:active {
+            transform: translateY(4px);
+            box-shadow: 0 2px 0 #2f221b;
+        }
+
+        .disclaimer {
+            font-size: 0.8rem;
+            color: #8a7665;
+            margin-top: 1.4rem;
+            text-align: center;
+            border-top: 1px solid #ece2d8;
+            padding-top: 1.6rem;
+            letter-spacing: 0.2px;
+        }
+
+        .disclaimer i {
+            font-style: normal;
+            background: #e7dbcf;
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+        }
+
+        /* responsividade */
+        @media (max-width: 700px) {
+            .card {
+                padding: 1.8rem 1.2rem;
+                border-radius: 32px;
+            }
+            .app-name {
+                font-size: 2.2rem;
+            }
+            .app-name small {
+                font-size: 1rem;
+                margin-left: 0.1rem;
+            }
+            .app-icon {
+                width: 72px;
+                height: 72px;
+            }
+            .icon-paw {
+                font-size: 2.2rem;
+            }
+            .icon-inner span {
+                font-size: 0.55rem;
+            }
+            .app-header {
+                gap: 0.8rem;
+            }
+            .cta-section {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 1.2rem;
+            }
+            .btn-baixar {
+                width: 100%;
+                justify-content: center;
+                padding: 0.8rem;
+            }
+            .descricao-destaque {
+                padding: 1.2rem;
+                font-size: 1rem;
+            }
+            .features-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            .app-name {
+                font-size: 1.8rem;
+            }
+            .tagline {
+                font-size: 1rem;
+                padding: 0.3rem 1rem;
+            }
+        }
+
+        /* cores do ícone refletidas: marrom escuro, laranja queimado, bege */
+        .color-sample {
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            border-radius: 4px;
+            margin-right: 4px;
+        }
+        .color-marrom { background: #4d3e34; }
+        .color-laranja { background: #d68d5a; }
+        .color-bege { background: #f0e4d8; }
+    </style>
+</head>
+<body>
+    <div class="card">
+
+        <!-- cabeçalho com ícone (baseado na imagem) -->
+        <div class="app-header">
+            <div class="icon-wrapper">
+                <div class="app-icon">
+                    <div class="icon-inner">
+                        <span class="icon-paw">🐾</span>
+                        <span>ID</span>
+                    </div>
+                </div>
+            </div>
+            <div class="title-group">
+                <div class="app-name">
+                    idpet <small>· identidade</small>
+                </div>
+                <div class="app-sub">📄 CPF digital do seu pet</div>
+                <div class="tagline">🐕 A identidade que ele sempre mereceu</div>
+            </div>
+        </div>
+
+        <!-- Destaque: mais que um cadastro -->
+        <div class="descricao-destaque">
+            <span style="font-weight: 600; color: #4d3e34;">✨ idpet – A identidade do seu pet.</span> 
+            É mais que um aplicativo de cadastro de pets – é o <strong>documento oficial</strong> do seu melhor amigo. 
+            Dê ao seu pet um <strong>“CPF” digital</strong> e tenha todas as informações em um só lugar, seguras e acessíveis.
+        </div>
+
+        <!-- grid de funcionalidades (8 itens) -->
+        <div class="features-grid">
+            <div class="feature-item">
+                <span class="feature-emoji">📸</span>
+                <div class="feature-title">Registro com fotos</div>
+                <div class="feature-desc">Capture cada fase, desde filhote até a velhice, com álbuns organizados por data.</div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-emoji">📋</span>
+                <div class="feature-title">Dados completos</div>
+                <div class="feature-desc">Nome, raça, idade, peso, cor, pelagem e características únicas.</div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-emoji">🌳</span>
+                <div class="feature-title">Árvore genealógica</div>
+                <div class="feature-desc">Mapeie a linhagem: pais, irmãos de ninhada e descendentes.</div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-emoji">💭</span>
+                <div class="feature-title">Lembranças eternas</div>
+                <div class="feature-desc">Diário interativo com momentos especiais, travessuras e memórias que aquecem o coração.</div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-emoji">🔐</span>
+                <div class="feature-title">Compartilhamento seguro</div>
+                <div class="feature-desc">Perfil do pet com familiares, veterinários ou cuidadores.</div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-emoji">📄</span>
+                <div class="feature-title">Documentação digital</div>
+                <div class="feature-desc">Carteira de vacinação, registros de pedigree e tudo à mão.</div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-emoji">❤️</span>
+                <div class="feature-title">Conexão afetiva</div>
+                <div class="feature-desc">Crie um vínculo ainda mais forte com o diário e as fases da vida.</div>
+            </div>
+            <div class="feature-item">
+                <span class="feature-emoji">🆔</span>
+                <div class="feature-title">Identidade única</div>
+                <div class="feature-desc">Cada pet com seu “CPF” digital, reconhecido e cuidado.</div>
+                <span class="badge-doc">+ seguro</span>
+            </div>
+        </div>
+
+        <!-- chamada final + botão (estilo app store) -->
+        <div class="cta-section">
+            <div class="cta-text">
+                🐾 <strong>idpet</strong> · o lugar onde a identidade do seu pet ganha vida.
+            </div>
+            <div class="btn-baixar">
+                ⬇️ Baixar agora 
+                <span>App Store</span>
+            </div>
+        </div>
+
+        <!-- pequeno disclaimer com cores do ícone -->
+        <div class="disclaimer">
+            <span class="color-sample color-marrom"></span>
+            <span class="color-sample color-laranja"></span>
+            <span class="color-sample color-bege"></span>
+            &nbsp; cores do ícone: marrom · laranja queimado · bege &nbsp;|&nbsp; 
+            <i>idpet · identidade digital para pets</i>
+        </div>
+
+        <!-- nota extra: "porque seu melhor amigo merece ser reconhecido" -->
+        <div style="margin-top: 1.2rem; font-size: 0.95rem; color: #5a4638; background: #f7efe8; padding: 0.6rem 1.2rem; border-radius: 60px; text-align: center; border: 1px solid #dfcebe;">
+            ⭐ “Porque seu melhor amigo merece ser reconhecido, cuidado e lembrado para sempre.”
+        </div>
+    </div>
+</body>
+</html>
